@@ -4,7 +4,7 @@ import ActivityShell from '../../activities/components/ActivityShell';
 import { getActivity } from '../../activities/api';
 import { searchRepository } from '../../repository/api';
 import ReferenceConfirmModal from '../components/ReferenceConfirmModal';
-import api from '../../../shared/api/config';
+import { downloadEvidenceFile, openEvidencePreview } from '../../../shared/utils/evidenceFiles';
 import { ACCREDITATION_AREAS, DEPARTMENTS, formatAccreditationArea, formatDepartment, formatOffice } from '../../activities/constants';
 import EvidencePreview from '../../../shared/components/EvidencePreview';
 import Alert from '../../../shared/components/Alert';
@@ -351,20 +351,22 @@ export default function ReferenceEvidencePage() {
                   {preview.originalFileName} · {formatFileSize(preview.fileSize)}
                 </div>
                 <div className="se-preview-actions">
-                  <a
+                  <button
+                    type="button"
                     className="am-btn-secondary"
-                    href={`${api.defaults.baseURL}/api/evidence/${preview.id}/view`}
-                    target="_blank"
-                    rel="noreferrer"
+                    onClick={() => openEvidencePreview(preview.id).catch((err) => setSearchError(err.message))}
                   >
                     Preview
-                  </a>
-                  <a
+                  </button>
+                  <button
+                    type="button"
                     className="am-btn-secondary"
-                    href={`${api.defaults.baseURL}/api/evidence/${preview.id}/download`}
+                    onClick={() =>
+                      downloadEvidenceFile(preview.id, preview.originalFileName).catch((err) => setSearchError(err.message))
+                    }
                   >
                     Download
-                  </a>
+                  </button>
                 </div>
               </div>
               <div>

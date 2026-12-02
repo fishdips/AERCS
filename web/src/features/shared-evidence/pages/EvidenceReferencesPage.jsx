@@ -5,7 +5,7 @@ import { deleteReference, getReferences } from '../api';
 import { getEvidence } from '../../evidence/api';
 import { ACCREDITATION_AREAS, ACTIVITY_WRITE_ROLES, DEPARTMENTS, OFFICES, SERVICE_OFFICES, formatAccreditationArea } from '../../activities/constants';
 import { useAuth } from '../../../shared/hooks/useAuth';
-import api from '../../../shared/api/config';
+import { downloadEvidenceFile, openEvidencePreview } from '../../../shared/utils/evidenceFiles';
 import ConfirmModal from '../../../shared/components/ConfirmModal';
 import EvidencePreview from '../../../shared/components/EvidencePreview';
 import Alert from '../../../shared/components/Alert';
@@ -139,20 +139,22 @@ export default function EvidenceReferencesPage() {
                 </p>
 
                 <div style={{ display: 'flex', gap: '0.4rem' }}>
-                  <a
+                  <button
+                    type="button"
                     className="am-btn-secondary"
-                    href={`${api.defaults.baseURL}/api/evidence/${evidenceId}/view`}
-                    target="_blank"
-                    rel="noreferrer"
+                    onClick={() => openEvidencePreview(evidenceId).catch((err) => setError(err.message))}
                   >
                     Open Preview
-                  </a>
-                  <a
+                  </button>
+                  <button
+                    type="button"
                     className="am-btn-secondary"
-                    href={`${api.defaults.baseURL}/api/evidence/${evidenceId}/download`}
+                    onClick={() =>
+                      downloadEvidenceFile(evidenceId, evidence.originalFileName).catch((err) => setError(err.message))
+                    }
                   >
                     Download
-                  </a>
+                  </button>
                 </div>
 
                 <div className="se-meta-list" style={{ marginTop: '0.75rem' }}>
